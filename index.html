@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Copy Code</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #f4f6f8;
+      color: #111;
+    }
+    .card {
+      background: #ffffff;
+      padding: 32px 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      max-width: 360px;
+      width: 90%;
+    }
+    .code-box {
+      background: #f0f2f5;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+      font-family: monospace;
+      font-size: 1.4rem;
+      font-weight: bold;
+      word-break: break-all;
+      margin: 16px 0;
+      user-select: all;
+    }
+    button {
+      background-color: #25D366;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 24px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      width: 100%;
+      cursor: pointer;
+    }
+    button:active {
+      opacity: 0.85;
+    }
+    .status {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      color: #16a34a;
+      font-weight: 600;
+      min-height: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="font-size: 0.9rem; color: #64748b;">Your Code</div>
+    <div id="codeDisplay" class="code-box">No code found</div>
+    <button onclick="copyCode()">Copy Code</button>
+    <div id="status" class="status"></div>
+  </div>
+
+  <script>
+    const code = decodeURIComponent(window.location.hash.substring(1));
+    const display = document.getElementById('codeDisplay');
+    const status = document.getElementById('status');
+
+    if (code) {
+      display.textContent = code;
+      copyCode(); // Try auto-copy on load
+    }
+
+    function copyCode() {
+      if (!code) return;
+      navigator.clipboard.writeText(code).then(() => {
+        status.textContent = "✓ Copied to clipboard!";
+      }).catch(() => {
+        status.textContent = "Tap the green button above to copy";
+        status.style.color = "#64748b";
+      });
+    }
+  </script>
+</body>
+</html>
